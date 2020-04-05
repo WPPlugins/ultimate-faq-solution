@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Ultimate FAQ Solution
- * Version: 1.0.0
+ * Version: 1.1.0
  * Plugin URI: http://rsfaq.braintum.com/
- * Description: An ultimate FAQ Solution plugin for Wordpress that lets you create, organize and publicize your FAQs (frequently asked questions) in no time through your WordPress admin panel. Select from multiple responsive FAQ layouts and styles. Also it’s the most comprehensive WooCommerce FAQs solution!
+ * Description: An ultimate FAQ Solution plugin for Wordpress & Woocommerce that lets you create, organize and publicize your FAQs (frequently asked questions) in no time through your WordPress admin panel. Select from multiple responsive FAQ layouts and styles. Also it’s the most comprehensive WooCommerce FAQs solution!
  * Author: Braintum
  * Author URI: https://www.braintum.com
  * Text Domain: ufaqsw
@@ -19,13 +19,13 @@ if ( !function_exists( 'add_action' ) ) {
 /*
 * Define some global constants
 */
-define( 'UFAQSW_VERSION', '1.0' );
+define( 'UFAQSW_VERSION', '1.1.0' );
 define( 'UFAQSW_PRFX', 'ufaqsw' );
 define('UFAQSW_BASE', plugin_basename( __FILE__ ));
 define( 'UFAQSW__PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_URL', plugin_dir_url(__FILE__) );
 define( 'UFAQSW__PLUGIN_TEMPLATE_URL', plugin_dir_url(__FILE__).'frontend/templates/' );
-define( 'UFAQSW__IMAGE_URL', UFAQSW__PLUGIN_URL.'images/' );
+define( 'UFAQSW__ASSETS_URL', UFAQSW__PLUGIN_URL.'assets/' );
 /*
 * Define some global variables
 */
@@ -49,6 +49,8 @@ require_once UFAQSW__PLUGIN_DIR . 'frontend/class-handle-shortcode.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/settings/settings.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/icons/class.icons.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/installation.php';
+require_once UFAQSW__PLUGIN_DIR . 'bt-rating-feature/rating-class.php';
+require_once UFAQSW__PLUGIN_DIR . 'plugin-deactivate-feedback.php';
 
 function ufaqsw_lang_init() {
 	load_plugin_textdomain( 'ufaqsw', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
@@ -57,3 +59,5 @@ add_action( 'plugins_loaded', 'ufaqsw_lang_init' );
 
 register_activation_hook( __FILE__, array( 'UFAQSW_installation', 'plugin_activation' ) );
 register_deactivation_hook( __FILE__, array( 'UFAQSW_installation', 'plugin_deactivation' ) );
+
+$ufaqsw_feedback = new Ufaqsw_Feedback( __FILE__, '', false, true );

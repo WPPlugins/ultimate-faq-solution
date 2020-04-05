@@ -1,7 +1,7 @@
 === Ultimate FAQ Solution ===
 Contributors: Braintum
 Donate link: https://www.braintum.com/
-Tags: faq, faq directory, accordion, toggle faq, knowledgebase, knowledgebase directory, woocommerce faq, product faq
+Tags: faq, faq-directory, accordion, toggle, knowledgebase, woocommerce-faq, product-faq
 Requires at least: 4.6
 Tested up to: 5.3
 Stable tag: 3.1.0
@@ -9,11 +9,11 @@ Requires PHP: 5.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses
 
-Ultimate FAQ Solution  is a plugin for Wordpress that lets you create & organize your FAQs without spending too much time. It is the most easy way to create a whole FAQ group in a single page. With this plugin you can easily add a faqs, faq directory, knowledgebase & knowledgebase directory section with powerfull quick search on your WordPress pages, posts, Woocommerce Product or text widgets. 
+Ultimate FAQ Solution  is a plugin for Wordpress and Woocommerce that lets you create & organize your FAQs without spending too much time. It is the most easy way to create a whole FAQ group in a single page. With this plugin you can easily add a faqs, faq directory, knowledgebase & knowledgebase directory section with powerfull quick search on your WordPress pages, posts, Woocommerce Product or text widgets. 
 
 == Description ==
 = What is Ultimate FAQ Solution? =
-Ultimate FAQ Solution is an easy to use, native WordPress faq plugin.
+Ultimate FAQ Solution is an easy to use, native WordPress and Woocommerce faq plugin.
 
 FAQ Groups are as easy to create and edit as any other WordPress post, it uses the same familiar WordPress interface.
 
@@ -101,6 +101,21 @@ Yes, HTML tags are supported.
 5. Screehshot 5
 
 == Changelog ==
+
+=1.1.0=
+# Minor css fix
+# Deactivation feedback added
+# Rating feature added.
+# Latest Wordpress support
+# FAQ Directory template issue fixed.
+# FAQ Directory js conflict issue fixed.
+
+=1.0.2=
+# js conflict issue for faq directory fixed.
+
+=1.0.1=
+# Minor css fix
+# Uninstall reason added
 
 = 1.0.0 =
 # First Version

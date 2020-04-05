@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 * So do not forgot to reuse that in next template.
 */
 extract($designs);
+
 ?>
 <div class="ufaqsw_content_style1 ufaqsw_element_group_src">
 	

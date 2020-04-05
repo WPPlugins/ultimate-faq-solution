@@ -147,8 +147,11 @@ class UFAQSW_shortcode_handler
 			while ( $faq_query->have_posts() ) {
 				$faq_query->the_post();
 				
-				$faqs = get_post_meta( get_the_ID(), 'ufaqsw_faq_item01' );
-				$designs = apply_filters('ufaqsw_simplify_configuration_variables', get_post_meta( get_the_ID(), 'ufaqsw_faq_conf', true ));
+				$faqs = apply_filters('ufaqsw_simplify_faqs', get_post_meta( get_the_ID(), 'ufaqsw_faq_item01' ));
+				
+				
+				$designs = apply_filters('ufaqsw_simplify_configuration_variables', get_the_ID());
+				
 				$template = apply_filters('ufaqsw_template_filter', $designs['template']);
 				
 				$enqueue_resource = new UFAQSW_enqueue_resources();	
@@ -158,6 +161,7 @@ class UFAQSW_shortcode_handler
 				$enqueue_resource->configuration = $designs;
 				$enqueue_resource->render_css($template);
 				$enqueue_resource->render_js($template);
+
 				
 				ob_start();
 				if(file_exists(UFAQSW__PLUGIN_DIR.'/frontend/templates/'.$template.'/template.php')){					

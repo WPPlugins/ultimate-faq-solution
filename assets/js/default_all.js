@@ -18,12 +18,9 @@ jQuery(window).load(function() {
 	
 	jQuery('.ufaqsw_toggle_default, .ufaqsw_FaQ_Each_style2').on('click', function(e){
 		var obj = jQuery(this);
-		//jQuery('.ufaqsw_default_all_single_faq').css("visibility", "hidden");
-		//obj.closest('.ufaqsw_default_all_single_faq').css("visibility", "visible");
-		
+
 		setTimeout(function(){
 			grid.packery();
-			//jQuery('.ufaqsw_default_all_single_faq').css("visibility", "visible");
 		}, 200)
 	})
 	

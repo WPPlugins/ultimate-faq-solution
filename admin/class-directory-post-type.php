@@ -33,7 +33,6 @@ function ufaqsw_register_cpt() {
 		'publicly_queryable' => false,  // you should be able to query it
 		'show_ui' => true,  // you should be able to edit it in wp-admin
 		'rewrite' => false,  // it shouldn't have rewrite rules
-		//'menu_icon' 	=> UFAQSW__IMAGE_URL . '/menu_icon.png',
 		'menu_icon' 	=> 'dashicons-list-view',
 		
 	);
@@ -60,7 +59,7 @@ function ufaqsw_register_appearance_metabox() {
 		'id'            => 'ufaqsw_faq_conf',
 		'title'         => esc_html__( 'Appearance', 'cmb2' ),
 		'object_types'  => array( 'ufaqsw' ), // Post type
-		 'closed'     => false,
+		 'closed'     => true,
 		 'classes'    => 'extra-class',
 		 
 

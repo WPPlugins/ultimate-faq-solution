@@ -58,6 +58,16 @@ function ufaqsw_simplify_configuration_variables( $id ) {
 }
 add_filter( 'ufaqsw_simplify_configuration_variables', 'ufaqsw_simplify_configuration_variables');
 
+// Simplify design configuration variables filter callback function
+function ufaqsw_simplify_faqs( $faqs ) {
+	if(isset($faqs[0]) && !empty($faqs[0])){
+		return $faqs[0];
+	}else{
+		return array();
+	}	
+}
+add_filter( 'ufaqsw_simplify_faqs', 'ufaqsw_simplify_faqs');
+
 // Template filter callback function
 function ufaqsw_template_filter( $template ) {
 	return $template;
