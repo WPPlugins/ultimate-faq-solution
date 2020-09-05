@@ -57,7 +57,7 @@ class UFAQSW_shortcode_handler
 		);
 		$template = 'default';
 		$faq_query = new WP_Query($faq_args);
-		
+		ob_start();
 		
 		
 		if ( $faq_query->have_posts() ) 
@@ -75,19 +75,22 @@ class UFAQSW_shortcode_handler
 				$enqueue_resource->render_css($template);
 				$enqueue_resource->render_js($template);	
 
-				ob_start();
+				
 				if(file_exists(UFAQSW__PLUGIN_DIR.'/frontend/templates/'.$template.'/template.php')){
 
 					include UFAQSW__PLUGIN_DIR.'/frontend/templates/'.$template.'/template.php';
 				}else{
 					echo esc_html($template.' Template Not Found');
 				}
-				$content = ob_get_clean();
-				return $content;
+				
 				
 			}
 		}
 		wp_reset_query(); //reseting wp query
+		
+		$content = ob_get_clean();
+		return $content;
+		
 	}
 	
 	
@@ -181,9 +184,12 @@ class UFAQSW_shortcode_handler
 				$all_content .="<p>".(get_option('ufaqsw_search_result_not_found')!=''?esc_html(get_option('ufaqsw_search_result_not_found')):esc_html__('No Result Fount!', 'ufaqsw'))."</p>";
 			$all_content .="</div>"; // Closing No Result			
 			$all_content .="</div>"; // Closing Main Container
-			return $all_content;
+			
 		}
 		wp_reset_query(); //reseting wp query
+		
+		return $all_content;
+		
 	}
 	
 }

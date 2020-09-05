@@ -209,7 +209,7 @@ function yourprefix_register_repeatable_group_field_metabox() {
 			'add_button'     => esc_html__( 'Add FAQ Entry', 'cmb2' ),
 			'remove_button'  => esc_html__( 'Remove FAQ Entry', 'cmb2' ),
 			'sortable'       => true,
-			'closed'      => true, // true to have the groups closed by default
+			'closed'      => false, // true to have the groups closed by default
 			'remove_confirm' => esc_html__( 'Are you sure you want to remove the FAQ entry?', 'cmb2' ), 
 		),
 	) );
