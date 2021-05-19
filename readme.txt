@@ -4,7 +4,7 @@ Donate link: https://www.braintum.com/
 Tags: faq, faq-directory, accordion, toggle, knowledgebase, woocommerce-faq, product-faq
 Requires at least: 4.6
 Tested up to: 5.7.2
-Stable tag: 3.1.0
+Stable tag: 1.3.7
 Requires PHP: 5.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses
@@ -102,6 +102,13 @@ Yes, HTML tags are supported.
 5. Screehshot 5
 
 == Changelog ==
+=1.3.7=
+# Shortcoder conflict editor change endless loop issue - fixed
+# Polylang conflict issue fixed.
+# WPML conflict issue fixed.
+# HTML supported in Question field.
+=1.3.6=
+# Compatible with Latest Wordpress version
 =1.3.5=
 # Directory shortcode parameter {behaviour} added.
 =1.3.4=
