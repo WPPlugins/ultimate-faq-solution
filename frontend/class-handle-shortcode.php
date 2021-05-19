@@ -48,7 +48,8 @@ class UFAQSW_shortcode_handler
 		extract( shortcode_atts(
 			array(
 				'id' => 1,
-				'title_hide'=> 'no'
+				'title_hide'=> 'no',
+				'elements_order' => 'ASC'
 			), $atts
 		));
 		$faq_args = array(
@@ -67,6 +68,11 @@ class UFAQSW_shortcode_handler
 				
 				$faqs = get_post_meta( get_the_ID(), 'ufaqsw_faq_item01' );
 				$faqs = isset($faqs[0])?$faqs[0]:$faqs;
+				
+				if( $elements_order == 'DESC' ){
+					$faqs = array_values( array_reverse( $faqs, true ) );
+				}
+
 				$designs = apply_filters('ufaqsw_simplify_configuration_variables', get_the_ID());
 				$template = apply_filters('ufaqsw_template_filter', $designs['template']);
 				$enqueue_resource = new UFAQSW_enqueue_resources();	
@@ -104,9 +110,11 @@ class UFAQSW_shortcode_handler
 		
 		extract( shortcode_atts(
 			array(
-				'exclude' => '', //Coma seperated number string: 88, 86
-				'column' => 1, // column parameter
-				'title_hide'=> 'no'
+				'exclude' 			=> '', //Coma seperated number string: 88, 86
+				'column' 			=> 1, // column parameter
+				'title_hide'		=> 'no',
+				'elements_order' 	=> 'ASC',
+				'behaviour'			=> 'toggle'
 			), $atts
 		));
 		
@@ -152,8 +160,12 @@ class UFAQSW_shortcode_handler
 				
 				$faqs = apply_filters('ufaqsw_simplify_faqs', get_post_meta( get_the_ID(), 'ufaqsw_faq_item01' ));
 				
-				
+				if( $elements_order == 'DESC' ){
+					$faqs = array_values( array_reverse( $faqs, true ) );
+				}
+
 				$designs = apply_filters('ufaqsw_simplify_configuration_variables', get_the_ID());
+				$designs['behaviour'] = $behaviour;
 				
 				$template = apply_filters('ufaqsw_template_filter', $designs['template']);
 				

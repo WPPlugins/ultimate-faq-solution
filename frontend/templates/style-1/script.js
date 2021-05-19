@@ -1,18 +1,19 @@
 jQuery(document).ready(function($){
 	'use strict';
 	
-	
-	$('.ufaqsw_toggle_default > .ufaqsw_questions_style1').on('click', function(e){
-		console.log()
-		var obj = $(this);
+	$('.ufaqsw_toggle_default > .ufaqsw_title_area_style1').on('click', function(e){
+		var obj = $(this).parent().find('[type=checkbox]');
+		if (typeof obj.attr("checked") !== typeof undefined && obj.attr("checked") !== false) {
+			obj.attr('checked', false);
+		}else{
+			obj.attr('checked', true);
+		}
 		if(ufaqsw_object_style_1.behaviour=='accordion'){
 			closeall();
 			obj.attr('checked','checked');
 		}
-		
 		 
 		if(obj.attr('checked')){
-			console.log(obj.closest('.ufaqsw_toggle_default').attr('class'));
 			obj.next().next().css({"height": "auto", "opacity": "1", "padding": "15px"});			
 			obj.next().find('.ufaqsw-style1-active-icon').css({"display": "inline-block"});			
 			obj.next().find('.ufaqsw-style1-normal-icon').css({"display": "none"});			

@@ -297,7 +297,7 @@ if( ! class_exists( 'Ufaqsw_Feedback') ) {
 			</style>
 			<script>
 				jQuery(document).ready(function($){
-					 $('input[type=radio]').live('change', function() { 
+					 $('input[type=radio]').on('change', function() { 
 						if($(this).val()=='Deactivating Temporarily' || $(this).val()=='Upgrading to Pro'){
 							$('#wpb_additional_content').hide();
 						}else{

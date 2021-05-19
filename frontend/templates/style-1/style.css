@@ -55,10 +55,8 @@ iframe{width:100%;height:auto;}
   transform: translateY(-50%);
 }
 
-
-
 .ufaqsw_questions_style1 {
-  display: none;
+  display: none !important;
 }
 
 /* Small Devices, Tablets */

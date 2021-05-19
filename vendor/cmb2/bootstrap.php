@@ -1,5 +1,20 @@
 <?php
+/**
+ * Bootstraps the CMB2 process
+ *
+ * @category  WordPress_Plugin
+ * @package   CMB2
+ * @author    CMB2
+ * @license   GPL-2.0+
+ * @link      https://cmb2.io
+ */
 
+/**
+ * Function to encapsulate the CMB2 bootstrap process.
+ *
+ * @since  2.2.0
+ * @return void
+ */
 function cmb2_bootstrap() {
 
 	if ( is_admin() ) {

@@ -24,19 +24,23 @@ class UFAQSW_icon_settings
 	
 	public function ufaqsw_modal_fa() {
 	
-		$data = file(UFAQSW__PLUGIN_DIR.'assets/data/fa-data.txt');//file in to an array
-		$icons = array();
-		foreach($data as $key=>$val){
-			$val = explode('=>',$val);
-			$title = $val[0];
-			$class = explode(',',$val[1]);
-			foreach($class as $v=>$k){
-				if(strlen($k)>2){
-					$icons[$title][] = trim($k);
+		global $post, $typenow, $current_screen;
+
+		if( $typenow && 'ufaqsw' == $typenow){
+			$data = file(UFAQSW__PLUGIN_DIR.'assets/data/fa-data.txt');//file in to an array
+			$icons = array();
+			foreach($data as $key=>$val){
+				$val = explode('=>',$val);
+				$title = $val[0];
+				$class = explode(',',$val[1]);
+				foreach($class as $v=>$k){
+					if(strlen($k)>2){
+						$icons[$title][] = trim($k);
+					}
 				}
 			}
+			include_once UFAQSW__PLUGIN_DIR.'admin/icons/ui.php';
 		}
-		include_once UFAQSW__PLUGIN_DIR.'admin/icons/ui.php';
 
 	}
 	

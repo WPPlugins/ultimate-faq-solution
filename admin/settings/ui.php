@@ -7,7 +7,7 @@ $allowed_html = ufaqsw_wses_allowed_menu_html();
 
 	<h2 class="nav-tab-wrapper sld_nav_container">
 		<a class="nav-tab sld_click_handle nav-tab-active" href="#general_settings"><?php echo esc_html('General'); ?></a>
-		<a class="nav-tab sld_click_handle" href="#faq_directory"><?php echo esc_html('FAQs Directory'); ?></a>
+		<a class="nav-tab sld_click_handle" href="#faq_directory"><?php echo esc_html('Shortcodes'); ?></a>
 		<a class="nav-tab sld_click_handle" href="#language_settings"><?php echo esc_html('Language Settings'); ?></a>
 		<a class="nav-tab sld_click_handle" href="#custom_css"><?php echo esc_html('Custom Css'); ?></a>
 		<a class="nav-tab sld_click_handle" href="#getting_started"><?php echo esc_html('Getting Stared'); ?></a>
@@ -46,8 +46,8 @@ $allowed_html = ufaqsw_wses_allowed_menu_html();
 				</tr>
 
 			</table>
-			<p><b><u><?php echo esc_html('Shortcode Parameters'); ?></u></b></p>
-			<p><?php echo wp_kses('There is some parameters for <b>[ufaqsw-all]</b> shortcode to inhance its usability.', $allowed_html); ?></p>
+			<p><b><u><?php echo esc_html('Directory Shortcode Parameters'); ?></u></b></p>
+			<p><?php echo wp_kses('There are some parameters for <b>[ufaqsw-all]</b> shortcode to inhance its usability.', $allowed_html); ?></p>
 			<p>
 				<b><?php echo esc_html('1. exclude'); ?></b><br>
 				
@@ -60,6 +60,31 @@ $allowed_html = ufaqsw_wses_allowed_menu_html();
 				<b><?php echo esc_html('2. column'); ?></b><br>
 				<?php echo wp_kses('<span>This parameter only accepts a number. By this parameter you can specify the column of your <b>FAQs Directory</b>. By Default, it is a single column <b>FAQs Directory</b>. You can set up to <b>3</b> column.
 				<span><b>Ex:</b> [ufaqsw-all exclude="1, 2" column="3"] </span>', $allowed_html); ?>
+				
+			</p>
+			<p>
+				<b><?php echo esc_html('3. behaviour'); ?></b><br>
+				<?php echo wp_kses('<span>Supported values for this parameter are toggle, accordion.
+				<span><b>Ex:</b> [ufaqsw-all exclude="1, 2" column="3" behaviour="accordion"] </span>', $allowed_html); ?>
+				
+			</p>
+
+			<p><b><u><?php echo esc_html('Group Shortcode Parameters'); ?></u></b></p>
+			<p><?php echo wp_kses('There are some parameters for <b>[ufaqsw]</b> shortcode to inhance its usability.', $allowed_html); ?></p>
+
+			<p>
+				<b><?php echo esc_html('1. id'); ?></b><br>
+				
+				<?php echo wp_kses('<span>This parameter accepts <b>FAQ Group ID</b> which you can find in <b>Manage FAQ Groups</b> page.</span><br>
+				<span><b>Ex:</b> [ufaqsw id="1"] </span>', $allowed_html); ?>
+				
+			</p>
+
+			<p>
+				<b><?php echo esc_html('1. elements_order'); ?></b><br>
+				
+				<?php echo wp_kses('<span>This parameter allows faq elements to sort from last to first. Available values: ASC, DESC. By default it is ASC</span><br>
+				<span><b>Ex:</b> [ufaqsw id="1" elements_order="DESC"] </span>', $allowed_html); ?>
 				
 			</p>
 		

@@ -138,7 +138,7 @@ class CMB2 extends CMB2_Base {
 		'position'                => null, // Menu position. Only applicable if 'parent_slug' is left empty.
 
 		'admin_menu_hook'         => 'admin_menu', // Alternately 'network_admin_menu' to add network-level options page.
-		'display_cb'              => false, // Override the options-page form output (CMB2_Hookup::options_page_output()).
+		'display_cb'              => false, // Override the options-page form output (CMB2_hookup::options_page_output()).
 		'save_button'             => '', // The text for the options-page save button. Defaults to 'Save'.
 		'disable_settings_errors' => false, // On settings pages (not options-general.php sub-pages), allows disabling.
 		'tab_group'               => '', // Tab-group identifier, enables options page tab navigation.
@@ -1103,6 +1103,30 @@ class CMB2 extends CMB2_Base {
 	 */
 	public function box_types( $fallback = array() ) {
 		return CMB2_Utils::ensure_array( $this->prop( 'object_types' ), $fallback );
+	}
+
+	/**
+	 * Check if given object_type(s) matches any of the registered object types or
+	 * taxonomies for this box.
+	 *
+	 * @since  2.7.0
+	 * @param  string|array $object_types The object type(s) to check.
+	 * @param  array        $fallback     Fallback object_types value.
+	 *
+	 * @return bool Whether given object type(s) are registered to this box.
+	 */
+	public function is_box_type( $object_types = array(), $fallback = array() ) {
+		$object_types = (array) $object_types;
+		$box_types    = $this->box_types( $fallback );
+
+		if ( in_array( 'term', $box_types, true ) ) {
+			$taxonomies = CMB2_Utils::ensure_array( $this->prop( 'taxonomies' ) );
+			$box_types = array_merge( $box_types, $taxonomies );
+		}
+
+		$found = array_intersect( $object_types, $box_types );
+
+		return ! empty( $found );
 	}
 
 	/**

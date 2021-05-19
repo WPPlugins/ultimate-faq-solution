@@ -3,7 +3,7 @@ Contributors: Braintum
 Donate link: https://www.braintum.com/
 Tags: faq, faq-directory, accordion, toggle, knowledgebase, woocommerce-faq, product-faq
 Requires at least: 4.6
-Tested up to: 5.4.1
+Tested up to: 5.7.2
 Stable tag: 3.1.0
 Requires PHP: 5.6.0
 License: GPLv2 or later
@@ -40,6 +40,7 @@ This WordPress FAQ plugin provides the following features:
 *<strong>Masonry layout</strong>
 *<strong>200+ Icons</strong>
 *<strong>Accordion Style FAQ</strong>
+*<strong>FAQ Element sorting</strong>
 *<strong>Add Rich Content to Answers</strong>
 *<strong>Hide or show group title</strong>
 *<strong>Fluid width, fills to fit the content area from mobile to desktop sites</strong>
@@ -101,6 +102,16 @@ Yes, HTML tags are supported.
 5. Screehshot 5
 
 == Changelog ==
+=1.3.5=
+# Directory shortcode parameter {behaviour} added.
+=1.3.4=
+# Fontawesome icon loading in other page issue fixed.
+=1.3.2=
+# Plugin deactivation issue fixed.
+=1.3.1=
+# Template Style-1 ui & toggle issue fixed.
+# wysiwyg editor conflict issue fixed.
+# FAQ element sorting shorcode parameter added. element_order="DESC" 
 
 =1.2.0=
 # UX improved
