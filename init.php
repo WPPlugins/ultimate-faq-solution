@@ -1,7 +1,13 @@
 <?php
 /**
+ * @package   ultimate-faq-solution
+ * @link      https://github.com/Braintum/ultimate-faq-solution
+ * @author    Md. Mahedi Hasan <mahedi@braintum.com>
+ * @copyright 2020-2023 Braintum
+ * @license   GPL v2 or later
+ * 
  * Plugin Name: Ultimate FAQ Solution
- * Version: 1.3.9
+ * Version: 1.4.0
  * Plugin URI: http://rsfaq.braintum.com/
  * Description: An ultimate FAQ Solution plugin for Wordpress & Woocommerce that lets you create, organize and publicize your FAQs (frequently asked questions) in no time through your WordPress admin panel. Select from multiple responsive FAQ layouts and styles. Also it’s the most comprehensive WooCommerce FAQs solution!
  * Author: Braintum
@@ -10,8 +16,10 @@
  * Domain Path: /languages/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses
- * Requires at least: 4.6
- * Tested up to: 5.9.1
+ * Requires at least: 5.1
+ * Tested up to: 6.1.1
+ *
+ * Requires PHP: 7.4
  */
 
 if ( !function_exists( 'add_action' ) ) {
@@ -19,32 +27,29 @@ if ( !function_exists( 'add_action' ) ) {
 	exit;
 }
 
+require_once dirname( __FILE__ ) . '/vendor/autoload.php';
+
 /*
 * Define some global constants
 */
-define( 'UFAQSW_VERSION', '1.3.9' );
+define( 'UFAQSW_VERSION', '1.4.0' );
 define( 'UFAQSW_PRFX', 'ufaqsw' );
 define( 'UFAQSW_BASE', plugin_basename( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_URL', plugin_dir_url(__FILE__) );
-define( 'UFAQSW__PLUGIN_TEMPLATE_URL', plugin_dir_url(__FILE__).'frontend/templates/' );
-define( 'UFAQSW__ASSETS_URL', UFAQSW__PLUGIN_URL.'assets/' );
-/*
-* Define some global variables
-*/
+define( 'UFAQSW__ASSETS_URL', UFAQSW__PLUGIN_URL . 'assets/' );
 
-if ( file_exists( dirname( __FILE__ ) . '/third-party/cmb2/init.php' ) ) {
-	require_once dirname( __FILE__ ) . '/third-party/cmb2/init.php';
-}
+
 
 if ( is_admin() ) {
 	require_once UFAQSW__PLUGIN_DIR . 'admin/class-directory-post-type.php';
 }
-require_once UFAQSW__PLUGIN_DIR . 'utilities/class-global-resources.php';
+
+Mahedi\UltimateFaqSolution\Assets::get_instance();
+Mahedi\UltimateFaqSolution\Shortcodes::get_instance();
+
 require_once UFAQSW__PLUGIN_DIR . 'utilities/actions_and_filters.php';
 require_once UFAQSW__PLUGIN_DIR . 'utilities/class-product-tab.php';
-require_once UFAQSW__PLUGIN_DIR . 'frontend/class-enqueue-resources.php';
-require_once UFAQSW__PLUGIN_DIR . 'frontend/class-handle-shortcode.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/settings/settings.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/icons/class.icons.php';
 require_once UFAQSW__PLUGIN_DIR . 'admin/installation.php';
