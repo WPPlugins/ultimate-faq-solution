@@ -4,7 +4,7 @@ Donate link: https://www.solrengine.com/
 Tags: faq, faq schema, faq-directory, accordion, knowledgebase, woocommerce-faq  
 Requires at least: 5.1  
 Tested up to: 6.7.2  
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 Requires PHP: 7.4.0  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses  
@@ -59,7 +59,7 @@ Create and edit FAQ groups just like any WordPress post, using the familiar inte
 1. Go to **Ultimate FAQs** in your admin menu.
 2. Create a new **FAQ Group**.
 3. Add questions and answers using the built-in editor.
-4. Insert the FAQ on any page or post using the shortcode: `[ultimate_faq group="group-slug"]`
+4. Insert the FAQ on any page or post using the shortcode: `[ufaqsw-all]`
 
 == Frequently Asked Questions ==
 
@@ -90,6 +90,9 @@ Yes, you can pass parameters like `column=3`, `behavior=toggle`, or `element_ord
 5. Screehshot 5
 
 == Changelog ==
+= 1.4.9 =
+* Plugin assets updated.
+
 = 1.4.8 =
 * 🛠 Code refactored for better performance and maintainability.
 * ➕ Added support for Gutenberg block to easily insert FAQs.
