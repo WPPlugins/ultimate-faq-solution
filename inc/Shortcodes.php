@@ -77,9 +77,8 @@ class Shortcodes {
 	private function enqueue_assets() {
 		wp_enqueue_style( 'ufaqsw_fa_css' );
 		wp_enqueue_style( self::$css_handler, UFAQSW__PLUGIN_URL . 'assets/css/styles.min.css', array(), UFAQSW_VERSION, 'all' );
-		wp_enqueue_script( 'ufaqsw-grid-js' );
 		wp_enqueue_script( 'ufaqsw-quicksearch-front-js' );
-		wp_enqueue_script( self::$js_handler, UFAQSW__PLUGIN_URL . 'assets/js/script.min.js', array( 'jquery', 'ufaqsw-grid-js', 'ufaqsw-quicksearch-front-js' ), UFAQSW_VERSION, true );
+		wp_enqueue_script( self::$js_handler, UFAQSW__PLUGIN_URL . 'assets/js/script.min.js', array( 'jquery', 'ufaqsw-quicksearch-front-js' ), UFAQSW_VERSION, true );
 	}
 
 	/**
@@ -94,7 +93,7 @@ class Shortcodes {
 			shortcode_atts(
 				array(
 					'id'             => 1,
-					'title_hide'     => 'no',
+					'title_hide'     => null,
 					'elements_order' => 'asc',
 				),
 				$atts
@@ -119,8 +118,16 @@ class Shortcodes {
 				$faq_query->the_post();
 
 				$faqs = get_post_meta( get_the_ID(), 'ufaqsw_faq_item01' );
-
 				$faqs = isset( $faqs[0] ) ? $faqs[0] : $faqs;
+
+				if ( null === $title_hide ) {
+
+					$hide_title = get_post_meta( get_the_ID(), 'ufaqsw_hide_title', true );
+
+					if ( '' !== $hide_title ) {
+						$title_hide = 'yes';
+					}
+				}
 
 				if ( 'desc' === strtolower( $elements_order ) ) {
 					$faqs = array_values( array_reverse( $faqs, true ) );
@@ -165,7 +172,6 @@ class Shortcodes {
 			shortcode_atts(
 				array(
 					'exclude'        => '', // Coma seperated number string: 88, 86.
-					'column'         => 1, // column parameter.
 					'title_hide'     => 'no',
 					'elements_order' => 'asc',
 					'behaviour'      => 'toggle',
@@ -224,7 +230,7 @@ class Shortcodes {
 
 				$content = ob_get_clean();
 
-				$all_content .= "<div class='ufaqsw_default_all_single_faq ufaqsw_default_single_" . esc_attr( $column ) . "' id='ufaqsw_single_faq_" . esc_attr( get_the_ID() ) . "'>" . $content . '</div>';
+				$all_content .= "<div class='ufaqsw_default_all_single_faq' id='ufaqsw_single_faq_" . esc_attr( get_the_ID() ) . "'>" . $content . '</div>';
 
 			}
 		}
