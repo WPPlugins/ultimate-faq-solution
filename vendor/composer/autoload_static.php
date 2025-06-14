@@ -8,6 +8,7 @@ class ComposerStaticInit35bfc3cd1c7f61ceaf40d8bf9eb1470a
 {
     public static $files = array (
         '36cee1082cb03d70f851fddb19f95211' => __DIR__ . '/..' . '/cmb2/cmb2/init.php',
+        '4f2970037dff768b2e99a3450a408e94' => __DIR__ . '/..' . '/cmb2-tabs-master/cmb2-tabs.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -34,6 +35,7 @@ class ComposerStaticInit35bfc3cd1c7f61ceaf40d8bf9eb1470a
         'Mahedi\\UltimateFaqSolution\\SEO' => __DIR__ . '/../..' . '/inc/SEO.php',
         'Mahedi\\UltimateFaqSolution\\Shortcodes' => __DIR__ . '/../..' . '/inc/Shortcodes.php',
         'Mahedi\\UltimateFaqSolution\\Template' => __DIR__ . '/../..' . '/inc/Template.php',
+        'Mahedi\\UltimateFaqSolution\\Upgrader' => __DIR__ . '/../..' . '/inc/Upgrader.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

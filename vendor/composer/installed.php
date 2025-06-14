@@ -3,7 +3,7 @@
         'name' => 'mahedi/ultimate-faq-solution',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '9546e19ac76161e15ced279be60c5cd10fd53244',
+        'reference' => 'c3dc563127997719b14f6ddeebcd3f38f023feb2',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'mahedi/ultimate-faq-solution' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '9546e19ac76161e15ced279be60c5cd10fd53244',
+            'reference' => 'c3dc563127997719b14f6ddeebcd3f38f023feb2',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

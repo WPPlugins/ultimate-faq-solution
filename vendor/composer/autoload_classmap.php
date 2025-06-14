@@ -15,4 +15,5 @@ return array(
     'Mahedi\\UltimateFaqSolution\\SEO' => $baseDir . '/inc/SEO.php',
     'Mahedi\\UltimateFaqSolution\\Shortcodes' => $baseDir . '/inc/Shortcodes.php',
     'Mahedi\\UltimateFaqSolution\\Template' => $baseDir . '/inc/Template.php',
+    'Mahedi\\UltimateFaqSolution\\Upgrader' => $baseDir . '/inc/Upgrader.php',
 );
