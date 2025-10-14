@@ -9,8 +9,8 @@
  * @license   GPL v2 or later
  *
  * Plugin Name: Ultimate FAQ Solution
- * Version: 1.7.5
- * Plugin URI: https://www.braintum.com/ultimate-faq-solution/
+ * Version: 1.7.6
+ * Plugin URI: https://www.ultimatefaqsolution.com/
  * Description: A WordPress plugin to create, organize, and display FAQs with responsive layouts and styles.
  * Author: braintum
  * Author URI: https://www.braintum.com
@@ -33,7 +33,7 @@ if ( ! function_exists( 'add_action' ) ) {
 * Define some global constants
 * Use `plugin_dir_path` and `plugin_dir_url` only when necessary to reduce overhead.
 */
-define( 'UFAQSW_VERSION', '1.7.5' );
+define( 'UFAQSW_VERSION', '1.7.6' );
 define( 'UFAQSW_PRFX', 'ufaqsw' );
 define( 'UFAQSW_BASE', plugin_basename( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_DIR', __DIR__ . '/' );
@@ -54,13 +54,14 @@ require_once UFAQSW__PLUGIN_DIR . 'inc/admin/class-directory-post-type.php';
 // Load admin-specific files only in the admin area.
 if ( is_admin() ) {
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/class-faq-group-sorting.php';
-	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/settings/settings.php';
+	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/RegisterAdminPages.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/chatbot.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/icons/class.icons.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/installation.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/ai-writing-assistant/init.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/ExportImport/bootstrap.php';
 
+	Mahedi\UltimateFaqSolution\Admin\RegisterAdminPages::get_instance();
 	Mahedi\UltimateFaqSolution\ExportImport\bootstrap();
 }
 
@@ -90,6 +91,9 @@ add_action(
 		new Mahedi\UltimateFaqSolution\FAQGroupActions();
 
 		load_plugin_textdomain( 'ufaqsw', false, dirname( plugin_basename( __FILE__ ) ) . '/inc/languages' );
+
+		// Deactivation feedback.
+		new Mahedi\UltimateFaqSolution\DeactivationFeedback();
 	}
 );
 
