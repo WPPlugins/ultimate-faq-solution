@@ -9,7 +9,7 @@
  * @license   GPL v2 or later
  *
  * Plugin Name: Ultimate FAQ Solution
- * Version: 1.7.7
+ * Version: 1.7.8
  * Plugin URI: https://www.ultimatefaqsolution.com/
  * Description: A WordPress plugin to create, organize, and display FAQs with responsive layouts and styles.
  * Author: braintum
@@ -33,12 +33,13 @@ if ( ! function_exists( 'add_action' ) ) {
 * Define some global constants
 * Use `plugin_dir_path` and `plugin_dir_url` only when necessary to reduce overhead.
 */
-define( 'UFAQSW_VERSION', '1.7.7' );
+define( 'UFAQSW_VERSION', '1.7.8' );
 define( 'UFAQSW_PRFX', 'ufaqsw' );
 define( 'UFAQSW_BASE', plugin_basename( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_DIR', __DIR__ . '/' );
 define( 'UFAQSW__PLUGIN_URL', plugins_url( '/', __FILE__ ) );
 define( 'UFAQSW_ASSETS_URL', UFAQSW__PLUGIN_URL . 'assets/' );
+define( 'UFAQSW__PLUGIN_FILE', __FILE__ );
 
 // Autoload dependencies only when needed.
 if ( file_exists( UFAQSW__PLUGIN_DIR . 'vendor/autoload.php' ) ) {
@@ -76,9 +77,6 @@ add_action(
 		// Structured data support for FAQs.
 		new Mahedi\UltimateFaqSolution\SEO();
 
-		// REST API.
-		new Mahedi\UltimateFaqSolution\Rest();
-
 		new Mahedi\UltimateFaqSolution\Chatbot();
 
 		// REST API.
@@ -96,6 +94,9 @@ add_action(
 		new Mahedi\UltimateFaqSolution\DeactivationFeedback();
 	}
 );
+
+// REST API.
+new Mahedi\UltimateFaqSolution\Rest();
 
 // Load utility files only when necessary.
 require_once UFAQSW__PLUGIN_DIR . 'inc/functions/actions_and_filters.php';
