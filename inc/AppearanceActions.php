@@ -33,6 +33,107 @@ class AppearanceActions {
 		add_action( 'add_meta_boxes', array( $this, 'add_linked_faqs_metabox' ) );
 		add_action( 'admin_post_ufaqsw_detach_group', array( $this, 'handle_detach_group' ) );
 		add_action( 'save_post_ufaqsw_appearance', array( $this, 'handle_apply_appearance_to_all' ) );
+
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+		add_action( 'edit_form_after_title', array( $this, 'builder_root' ) );
+	}
+
+	/**
+	 * Renders the appearance builder root element.
+	 *
+	 * This method outputs the root div element for the appearance builder
+	 * on the appearance post type edit screen.
+	 *
+	 * @return void
+	 */
+	public function builder_root() {
+		$screen = get_current_screen();
+		if ( ! $screen ) {
+			return;
+		}
+		if ( 'ufaqsw_appearance' !== $screen->post_type ) {
+			return;
+		}
+
+		echo '<div id="ufaq-appearance-builder-root"></div>';
+	}
+
+	/**
+	 * Enqueue admin scripts and styles for the appearance editor.
+	 *
+	 * @param string $hook The current admin page hook.
+	 * @return void
+	 */
+	public function enqueue_admin_scripts( $hook ) {
+		// Only load on edit/add screen for 'ufaqsw_appearance' CPT.
+		$screen = get_current_screen();
+		if ( ! $screen ) {
+			return;
+		}
+		if ( 'ufaqsw_appearance' !== $screen->post_type ) {
+			return;
+		}
+		if ( ! in_array( $screen->base, array( 'post', 'post-new' ), true ) ) {
+			return;
+		}
+
+		// Adjust path if plugin folder differs.
+		$dist_url = UFAQSW__PLUGIN_URL . 'assets/';
+
+		wp_enqueue_style( 'ufaq-admin-css', $dist_url . 'css/admin.css', array(), '1.0' );
+		wp_enqueue_script( 'ufaq-admin-js', $dist_url . 'dist/admin.js', array( 'wp-element' ), '1.0', true );
+
+		// Pass initial values (fetch from meta or provide defaults).
+		$appearance_meta = ufaqsw_simplify_configuration_variables( get_the_ID() );
+		if ( ! $appearance_meta ) {
+			$appearance_meta = array();
+		}
+
+		$data  = file( UFAQSW__PLUGIN_DIR . 'assets/data/fa-data.txt' ); // file in to an array.
+		$icons = array();
+		foreach ( $data as $key => $val ) {
+			$val   = explode( '=>', $val );
+			$title = $val[0];
+			$class = explode( ',', $val[1] );
+			foreach ( $class as $v => $k ) {
+				if ( strlen( $k ) > 2 ) {
+					$icons[ $title ][] = trim( $k );
+				}
+			}
+		}
+		// Define available FontAwesome icons.
+		$fontawesome_icons = array(
+			array(
+				'value' => '',
+				'label' => 'Default',
+				'icon'  => '',
+			),
+		);
+
+		foreach ( $icons as $icon_category => $icon_items ) {
+
+			foreach ( $icon_items as $icon ) {
+				$icon_name = str_replace( 'fa-', '', $icon );
+				$fontawesome_icons[] = array(
+					'value' => $icon,
+					'label' => ucwords( str_replace( '-', ' ', $icon_name ) ),
+					'icon'  => $icon,
+				);
+			}
+		}
+
+		wp_localize_script(
+			'ufaq-admin-js',
+			'ufaqAppearanceData',
+			array(
+				'initialValues'   => $appearance_meta,
+				'previewBaseUrl'  => add_query_arg( 'preview', 'ufaq', home_url( '/ufaqsw-preview/' ) ),
+				'postId'          => get_the_ID(),
+				'saveEndpoint'    => rest_url( 'ufaqsw/v1/appearance/save' ),
+				'nonce'           => wp_create_nonce( 'wp_rest' ),
+				'icons'           => $fontawesome_icons,
+			)
+		);
 	}
 
 	/**
