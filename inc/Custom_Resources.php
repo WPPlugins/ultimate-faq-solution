@@ -83,6 +83,11 @@ class Custom_Resources {
 
 		$custom_css = ( get_option( 'ufaqsw_setting_custom_style' ) !== '' ? get_option( 'ufaqsw_setting_custom_style' ) : '' );
 
+		// Universal template uses inline CSS variables; no class-specific CSS needed.
+		if ( 'universal' === $this->template ) {
+			return $custom_css;
+		}
+
 		if ( ! empty( $this->configuration ) ) {
 
 			if ( 'default' === $this->template ) {
@@ -128,11 +133,7 @@ class Custom_Resources {
 			}
 
 			if ( 'style-1' === $this->template ) {
-				/*
-				* Need commenting later on
-				*/
 				extract( $this->configuration ); // phpcs:ignore
-				$custom_css = '';
 				// Title color - from backend.
 				if ( isset( $title_color ) && '' !== $title_color ) {
 					$custom_css .= ".ufaqsw_faq_title_{$this->id}{ color: {$title_color} !important;}";
@@ -162,9 +163,6 @@ class Custom_Resources {
 
 				if ( isset( $answer_color ) && '' !== $answer_color ) {
 					$custom_css .= ".ufaqsw-toggle-inner-default_{$this->id} *{ color: {$answer_color} !important;}";
-				}
-				if ( isset( $answer_font_size ) && '' !== $answer_font_size ) {
-					$custom_css .= ".ufaqsw-toggle-inner-default_{$this->id} *{ font-size: {$answer_font_size} !important;}";
 				}
 				if ( isset( $answer_font_size ) && '' !== $answer_font_size ) {
 					$answer_font_size = ( strpos( $answer_font_size, 'px' ) === false ) ? $answer_font_size . 'px' : $answer_font_size;
@@ -173,11 +171,7 @@ class Custom_Resources {
 			}
 
 			if ( 'style-2' === $this->template ) {
-				/*
-				* Need commenting later on
-				*/
 				extract( $this->configuration ); // phpcs:ignore
-				$custom_css = '';
 				// Title color - from backend.
 				if ( isset( $title_color ) && '' !== $title_color ) {
 					$custom_css .= ".ufaqsw_faq_title_{$this->id}{ color: {$title_color} !important;}";
@@ -208,9 +202,6 @@ class Custom_Resources {
 
 				if ( isset( $answer_color ) && '' !== $answer_color ) {
 					$custom_css .= ".ufaqsw-toggle-inner-default_{$this->id} *{ color: {$answer_color} !important;}";
-				}
-				if ( isset( $answer_font_size ) && '' !== $answer_font_size ) {
-					$custom_css .= ".ufaqsw-toggle-inner-default_{$this->id} *{ font-size: {$answer_font_size} !important;}";
 				}
 				if ( isset( $answer_font_size ) && '' !== $answer_font_size ) {
 					$answer_font_size = ( strpos( $answer_font_size, 'px' ) === false ) ? $answer_font_size . 'px' : $answer_font_size;
@@ -235,9 +226,31 @@ class Custom_Resources {
 	 * @return $this
 	 */
 	public function render_js() {
-		/*
-		* Script for default Template
-		*/
+		// Localize feedback config for all templates (runs before the universal early-return).
+		if ( get_option( 'ufaqsw_faq_feedback_enabled' ) === 'on' ) {
+			$opt = function ( $key, $default = '' ) {
+				$val = get_option( $key );
+				return ( $val !== false && $val !== '' ) ? $val : $default;
+			};
+			wp_localize_script(
+				$this->js_handler,
+				'ufaqswFaqFeedback',
+				array(
+					'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
+					'nonce'          => wp_create_nonce( 'ufaqsw_faq_item_feedback_nonce' ),
+					'label'          => $opt( 'ufaqsw_faq_feedback_label',           __( 'Was this helpful?', 'ufaqsw' ) ),
+					'helpfulText'    => $opt( 'ufaqsw_faq_feedback_helpful_text',    __( 'Yes, helpful', 'ufaqsw' ) ),
+					'notHelpfulText' => $opt( 'ufaqsw_faq_feedback_not_helpful_text', __( 'Not helpful', 'ufaqsw' ) ),
+					'thanksText'     => $opt( 'ufaqsw_faq_feedback_thanks_text',     __( 'Thank you for your feedback!', 'ufaqsw' ) ),
+				)
+			);
+		}
+
+		// Universal template handles its own toggle JS inline; skip toggle localization.
+		if ( 'universal' === $this->template ) {
+			return $this;
+		}
+
 		extract( $this->configuration ); // phpcs:ignore
 
 		wp_localize_script(

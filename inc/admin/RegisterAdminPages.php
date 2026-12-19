@@ -74,14 +74,6 @@ class RegisterAdminPages {
 			array( $this, 'settings_page_callback_func' )
 		);
 
-		add_submenu_page(
-			'edit.php?post_type=ufaqsw',
-			'Get Help - Ultimate FAQ Solution',
-			'Get Help',
-			'manage_options',
-			'ufaqsw-get-help',
-			array( $this, 'get_help_page_callback_func' )
-		);
 	}
 
 	/**
@@ -106,6 +98,12 @@ class RegisterAdminPages {
 
 		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_detail_page_slug' );
 		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_enable_group_detail_page' );
+
+		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_faq_feedback_enabled' );
+		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_faq_feedback_label' );
+		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_faq_feedback_helpful_text' );
+		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_faq_feedback_not_helpful_text' );
+		register_setting( 'ufaqsw-plugin-settings-group', 'ufaqsw_faq_feedback_thanks_text' );
 	}
 
 	/**
@@ -116,17 +114,6 @@ class RegisterAdminPages {
 	public function settings_page_callback_func() {
 		if ( file_exists( UFAQSW__PLUGIN_DIR . 'inc/admin/templates/settings.php' ) ) {
 			include_once UFAQSW__PLUGIN_DIR . 'inc/admin/templates/settings.php';
-		}
-	}
-
-	/**
-	 * Callback function to display the help page.
-	 *
-	 * This function includes the help template file if it exists.
-	 */
-	public function get_help_page_callback_func() {
-		if ( file_exists( UFAQSW__PLUGIN_DIR . 'inc/admin/templates/get-help.php' ) ) {
-			include_once UFAQSW__PLUGIN_DIR . 'inc/admin/templates/get-help.php';
 		}
 	}
 

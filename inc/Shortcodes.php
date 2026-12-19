@@ -75,6 +75,7 @@ class Shortcodes {
 	 * for the proper functioning of the plugin's front-end features.
 	 */
 	private function enqueue_assets() {
+		wp_enqueue_style( 'ufaqsw_styles_css' );
 		wp_enqueue_style( 'ufaqsw_fa_css' );
 		wp_enqueue_script( 'ufaqsw-quicksearch-front-js' );
 		wp_enqueue_script( self::$js_handler, UFAQSW__PLUGIN_URL . 'assets/js/script.min.js', array( 'jquery', 'ufaqsw-quicksearch-front-js' ), UFAQSW_VERSION, false );
@@ -91,10 +92,12 @@ class Shortcodes {
 		extract( // phpcs:ignore
 			shortcode_atts(
 				array(
-					'id'             => 1,
-					'title_hide'     => null,
-					'elements_order' => 'asc',
-					'exclude_items' => '',
+					'id'              => 1,
+					'title_hide'      => null,
+					'elements_order'  => 'asc',
+					'exclude_items'   => '',
+					'show_expand_all' => 'no',
+					'appearance_id'   => '',
 				),
 				$atts
 			)
@@ -137,7 +140,11 @@ class Shortcodes {
 					$faqs = array_values( array_reverse( $faqs, true ) );
 				}
 
-				$designs = apply_filters( 'ufaqsw_simplify_configuration_variables', ufaqsw_get_appearance_id( get_the_ID() ) );
+				$resolved_appearance_id = ( ! empty( $appearance_id ) && 'ufaqsw_appearance' === get_post_type( (int) $appearance_id ) )
+					? (int) $appearance_id
+					: ufaqsw_get_appearance_id( get_the_ID() );
+
+				$designs = apply_filters( 'ufaqsw_simplify_configuration_variables', $resolved_appearance_id );
 				if ( null === $title_hide ) {
 					if ( isset( $designs['hidetitle'] ) && 1 === (int) $designs['hidetitle'] ) {
 						$title_hide = 'yes';
@@ -154,8 +161,14 @@ class Shortcodes {
 					self::$css_handler
 				) )->render_js()->get_css();
 
+				if ( 'universal' === $template ) {
+					wp_enqueue_style( 'ufaqsw_universal_css' );
+				}
+
 				if ( file_exists( Template::locate( $template ) ) ) {
-					echo '<style type="text/css">' . esc_html( $custom_style ) . '</style>';
+					if ( ! empty( $custom_style ) ) {
+						echo '<style type="text/css">' . wp_strip_all_tags( $custom_style ) . '</style>';
+					}
 					include Template::locate( $template );
 				} else {
 					// translators: %s is the name of the template that was not found.
@@ -180,10 +193,12 @@ class Shortcodes {
 		extract( // phpcs:ignore
 			shortcode_atts(
 				array(
-					'exclude'        => '', // Coma seperated number string: 88, 86.
-					'title_hide'     => null,
-					'elements_order' => 'asc',
-					'behaviour'      => 'default',
+					'exclude'         => '', // Coma seperated number string: 88, 86.
+					'title_hide'      => null,
+					'elements_order'  => 'asc',
+					'behaviour'       => 'default',
+					'show_expand_all' => 'no',
+					'appearance_id'   => '',
 				),
 				$atts
 			)
@@ -193,12 +208,16 @@ class Shortcodes {
 		$faq_args = array(
 			'post_type'      => 'ufaqsw',
 			'posts_per_page' => -1,
-			'post__not_in'   => explode( ', ', $exclude ),
+			'post__not_in'   => ! empty( $exclude ) ? array_map( 'intval', explode( ',', $exclude ) ) : array(),
 			'orderby'        => 'menu_order',
 			'order'          => 'ASC',
 		);
 
 		$original_title_hide = $title_hide;
+
+		$force_appearance_id = ( ! empty( $appearance_id ) && 'ufaqsw_appearance' === get_post_type( (int) $appearance_id ) )
+			? (int) $appearance_id
+			: null;
 
 		// default template.
 		$template  = 'default';
@@ -226,14 +245,14 @@ class Shortcodes {
 
 				if ( null === $title_hide ) {
 
-					$hide_title = get_post_meta( ufaqsw_get_appearance_id( get_the_ID() ), 'ufaqsw_hide_title', true );
+					$hide_title = get_post_meta( $force_appearance_id ?? ufaqsw_get_appearance_id( get_the_ID() ), 'ufaqsw_hide_title', true );
 
 					if ( '' !== $hide_title ) {
 						$title_hide = 'yes';
 					}
 				}
 
-				$designs = apply_filters( 'ufaqsw_simplify_configuration_variables', ufaqsw_get_appearance_id( get_the_ID() ) );
+				$designs = apply_filters( 'ufaqsw_simplify_configuration_variables', $force_appearance_id ?? ufaqsw_get_appearance_id( get_the_ID() ) );
 
 				if ( in_array( $behaviour, array( 'toggle', 'accordion' ) ) ) { // phpcs:ignore
 					$designs['behaviour'] = $behaviour;
@@ -248,6 +267,10 @@ class Shortcodes {
 					self::$js_handler,
 					self::$css_handler
 				) )->render_js()->get_css();
+
+				if ( 'universal' === $template ) {
+					wp_enqueue_style( 'ufaqsw_universal_css' );
+				}
 
 				$custom_styles .= $custom_style;
 
@@ -271,7 +294,7 @@ class Shortcodes {
 		ob_start();
 		$template = 'all'; // Template for All with search box.
 		if ( file_exists( Template::locate( $template ) ) ) {
-			echo '<style type="text/css">' . esc_html( $custom_styles ) . '</style>';
+			echo '<style type="text/css">' . wp_strip_all_tags( $custom_styles ) . '</style>';
 			include Template::locate( $template );
 		} else {
 			// translators: %s is the name of the template that was not found.

@@ -4,24 +4,24 @@
  *
  * @package   ultimate-faq-solution
  * @link      https://github.com/Braintum/ultimate-faq-solution
- * @author    Md. Mahedi Hasan <mahedihasannoman@gmail.com>
+ * @author    Md. Mahedi Hasan <mahedi@braintum.com>
  * @copyright 2020-2026 Braintum
  * @license   GPL v2 or later
  *
  * Plugin Name: Ultimate FAQ Solution
- * Version: 1.8.3
+ * Version: 2.2
  * Plugin URI: https://www.ultimatefaqsolution.com/
  * Description: A WordPress plugin to create, organize, and display FAQs with responsive layouts and styles.
  * Author: braintum
- * Author URI: https://www.braintum.com
+ * Author URI: https://www.braintum.com/
  * Text Domain: ufaqsw
  * Domain Path: /languages/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses
  * Requires at least: 5.1
- * Tested up to: 7.0
+ * Tested up to: 7.2
  *
- * Requires PHP: 7.4
+ * Requires PHP: 8.3
  */
 
 if ( ! function_exists( 'add_action' ) ) {
@@ -33,7 +33,7 @@ if ( ! function_exists( 'add_action' ) ) {
 * Define some global constants
 * Use `plugin_dir_path` and `plugin_dir_url` only when necessary to reduce overhead.
 */
-define( 'UFAQSW_VERSION', '1.8.3' );
+define( 'UFAQSW_VERSION', '2.2' );
 define( 'UFAQSW_PRFX', 'ufaqsw' );
 define( 'UFAQSW_BASE', plugin_basename( __FILE__ ) );
 define( 'UFAQSW__PLUGIN_DIR', __DIR__ . '/' );
@@ -52,16 +52,25 @@ require_once UFAQSW__PLUGIN_DIR . 'inc/functions/general.php';
 // Load cpt.
 require_once UFAQSW__PLUGIN_DIR . 'inc/admin/class-directory-post-type.php';
 
+// Load the activation/deactivation handler. Needed outside wp-admin too (e.g. WP-CLI).
+require_once UFAQSW__PLUGIN_DIR . 'inc/admin/installation.php';
+
+// Load Getting Started.
+include_once UFAQSW__PLUGIN_DIR . 'inc/admin/GettingStarted.php';
+
 // Load admin-specific files only in the admin area.
 if ( is_admin() ) {
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/class-faq-group-sorting.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/RegisterAdminPages.php';
+	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/ShortcodeBuilder.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/chatbot.php';
-	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/installation.php';
+	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/chatbot-feedback.php';
+	include_once UFAQSW__PLUGIN_DIR . 'inc/admin/class-design-library.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/ai-writing-assistant/init.php';
 	include_once UFAQSW__PLUGIN_DIR . 'inc/ExportImport/bootstrap.php';
 
 	Mahedi\UltimateFaqSolution\Admin\RegisterAdminPages::get_instance();
+	new Mahedi\UltimateFaqSolution\Admin\ShortcodeBuilder();
 	Mahedi\UltimateFaqSolution\ExportImport\bootstrap();
 }
 
@@ -87,7 +96,15 @@ add_action(
 		// FAQ group actions for custom post type.
 		new Mahedi\UltimateFaqSolution\FAQGroupActions();
 
+		// Onboarding: Getting Started page, banners, empty states.
+		new Mahedi\UltimateFaqSolution\GettingStarted();
+
 		load_plugin_textdomain( 'ufaqsw', false, dirname( plugin_basename( __FILE__ ) ) . '/inc/languages' );
+
+		// Design Library (admin only).
+		if ( is_admin() ) {
+			new Mahedi\UltimateFaqSolution\DesignLibrary();
+		}
 
 		// Deactivation feedback.
 		new Mahedi\UltimateFaqSolution\DeactivationFeedback();

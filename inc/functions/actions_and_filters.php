@@ -66,6 +66,22 @@ function ufaqsw_simplify_configuration_variables( $id ) {
 		return $ufaqsw_appearance_data;
 	}
 
+	// Phase 4: check JSON blob first (set by the appearance builder for new appearances).
+	$json = get_post_meta( $id, 'ufaqsw_design_settings', true );
+	if ( ! empty( $json ) ) {
+		$decoded = json_decode( $json, true );
+		if ( is_array( $decoded ) ) {
+			// Normalise boolean-like values that may have been saved as 0/1.
+			foreach ( array( 'showall', 'hidetitle', 'question_bold' ) as $bool_key ) {
+				if ( isset( $decoded[ $bool_key ] ) ) {
+					$decoded[ $bool_key ] = (bool) $decoded[ $bool_key ] ? 1 : 0;
+				}
+			}
+			return $decoded;
+		}
+	}
+
+	// Legacy path: individual post meta keys.
 	$title_color               = get_post_meta( $id, 'ufaqsw_title_color', false );
 	$title_font_size           = get_post_meta( $id, 'ufaqsw_title_font_size', false );
 	$question_color            = get_post_meta( $id, 'ufaqsw_question_color', false );
@@ -100,6 +116,20 @@ function ufaqsw_simplify_configuration_variables( $id ) {
 	$formated_data['active_icon']               = ( isset( $active_icon[0] ) ? $active_icon[0] : '' );
 	$formated_data['behaviour']                 = ( isset( $behaviour[0] ) ? $behaviour[0] : 'toggle' );
 	$formated_data['question_bold']             = ( isset( $question_bold[0] ) && ( 'on' === $question_bold[0] || $question_bold[0] ) ? 1 : 0 );
+
+	// New fields (Phase 3) – not stored individually in legacy appearances; default to empty.
+	$formated_data['layout']               = '';
+	$formated_data['animation']            = 'none';
+	$formated_data['border_radius']        = '';
+	$formated_data['border_width']         = '';
+	$formated_data['border_style']         = 'solid';
+	$formated_data['item_padding']         = '';
+	$formated_data['item_gap']             = '';
+	$formated_data['question_font_weight'] = '';
+	$formated_data['answer_line_height']   = '';
+	$formated_data['icon_size']            = '';
+	$formated_data['custom_css']           = '';
+
 	return $formated_data;
 }
 add_filter( 'ufaqsw_simplify_configuration_variables', 'ufaqsw_simplify_configuration_variables' );
@@ -279,11 +309,12 @@ function ufaqsw_reorder_submenu() {
 		'edit.php?post_type=ufaqsw',
 		'post-new.php?post_type=ufaqsw',
 		'edit.php?post_type=ufaqsw_appearance',
+		'ufaqsw-shortcode-builder',
 		'ufaqsw_chatbot_settings',
 		'ufaqsw_ai_integration_settings',
 		'ufaqsw-settings',
 		'ufs-export-import',
-		'ufaqsw-get-help',
+		'ufaqsw-getting-started',
 	);
 
 	$new_submenu = array();
@@ -339,6 +370,21 @@ function ufaqsw_appearance_set_submenu_file( $submenu_file ) {
 
 	return $submenu_file;
 }
+
+/**
+ * Invalidate the embed-status transient whenever a non-plugin post is saved
+ * (the shortcode might have been added to or removed from any page/post).
+ *
+ * @param int     $post_id The saved post ID.
+ * @param WP_Post $post    The saved post object.
+ */
+function ufaqsw_invalidate_embed_status_cache( $post_id, $post ) {
+	if ( in_array( $post->post_type, array( 'ufaqsw', 'ufaqsw_appearance', 'revision', 'auto-draft' ), true ) ) {
+		return;
+	}
+	delete_transient( 'ufaqsw_embed_status_map' );
+}
+add_action( 'save_post', 'ufaqsw_invalidate_embed_status_cache', 10, 2 );
 
 add_filter( 'post_updated_messages', 'ufaqsw_faq_group_updated_messages' );
 

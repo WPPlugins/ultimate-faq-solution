@@ -3,9 +3,9 @@ Contributors: braintum
 Donate link: https://www.braintum.com/  
 Tags: faq, knowledgebase, accordion, ai, woocommerce
 Requires at least: 5.1  
-Tested up to: 7.0
-Stable tag: 1.8.3
-Requires PHP: 7.4.0  
+Tested up to: 7.2
+Stable tag: 2.2
+Requires PHP: 8.3  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/license-list.html#GPLCompatibleLicenses  
 
@@ -13,7 +13,7 @@ Create, organize, and display FAQs with AI-powered answers, one-click FAQ groups
 
 == Description ==
 
-Ultimate FAQ Solution is a powerful, flexible WordPress plugin for creating, organizing, and displaying FAQs—now with advanced AI features. Instantly generate entire FAQ groups with one click using the "Create with AI" tool, or draft individual answers with AI-powered suggestions. Designed for both standard WordPress sites and WooCommerce stores, it offers responsive layouts, accordion and toggle display modes, and a searchable FAQ directory. The interactive FAQ Assistant adds a floating chat icon to your site, giving users instant, conversational access to your knowledge base.
+Ultimate FAQ Solution is a powerful, flexible WordPress plugin for creating, organizing, and displaying FAQs—now with advanced AI features at every stage of the workflow. Generate entire FAQ groups with one click, draft individual answers with AI suggestions, and now design your FAQ's visual appearance by simply describing what you want in plain language.
 
 With Ultimate FAQ Solution, you can:
 - Create and manage FAQ groups using the familiar WordPress editor.
@@ -22,8 +22,9 @@ With Ultimate FAQ Solution, you can:
 - Enhance SEO with built-in FAQPage structured data (FAQ Schema) for rich Google snippets.
 - Instantly generate suggested answers for your FAQs using AI-powered answer suggestions.
 - Improve user experience with the interactive FAQ Assistant—a floating help icon with chat-style access to your FAQs.
-- Customize layouts, colors, and more to match your site branding.
-- Enjoy accessibility-ready templates, and multi-language compatibility.
+- Design beautiful FAQ appearances in seconds using the AI Design Generator or choose from the bundled Design Library presets.
+- Customize every detail—colors, fonts, spacing, borders, shadows, and more—with the visual Appearance Builder.
+- Enjoy accessibility-ready templates and multi-language compatibility.
 
 Whether you need a simple FAQ section or a full-featured knowledge base, Ultimate FAQ Solution streamlines the process and helps you deliver fast, accurate answers to your visitors.
 
@@ -51,13 +52,40 @@ Starting from version 1.6.4, Ultimate FAQ Solution includes an AI-powered featur
 
 This feature is designed to streamline your workflow, especially when building large knowledge bases or handling repetitive questions. AI-generated answers are optional and fully under your control, ensuring your content always matches your brand voice and standards.
 
+= ✨ AI Design Generator =
+
+The AI Design Generator brings the same AI-first philosophy to your FAQ's visual appearance. Instead of manually adjusting dozens of color, spacing, and typography sliders, simply describe the look you want and let AI configure the Appearance Builder for you.
+
+**How it works:**
+- Open any FAQ appearance in the Appearance Builder and click the **✨ AI Generate** button.
+- Describe your desired design in plain language — for example: *"Dark mode with deep navy background, purple accents, and card-style layout"* — or pick from quick-tag chips like Minimal, Dark, Colorful, or Professional.
+- Optionally choose to build on your current settings or start fresh.
+- The AI returns a complete set of appearance settings. A color swatch preview is shown before you commit.
+- Click **Apply Design** to populate all settings at once, then fine-tune any individual value as needed.
+
+**Works with any configured AI provider** — the AI Design Generator uses whichever provider (OpenAI, Anthropic Claude, Google Gemini, Mistral, Ollama, or a custom endpoint) is already set up in your AI Integration settings. No separate API key or configuration is needed.
+
+= 📚 Design Library =
+
+The Design Library gives you an instant head start with a curated collection of ready-made appearance presets covering a wide range of styles and use cases.
+
+**What's included:**
+- 20+ bundled presets spanning four categories: **Minimal**, **Colorful**, **Dark**, and **Professional**.
+- Each preset shows a live color swatch preview so you can see the look before importing.
+- Clicking **Import Design** creates a fully configured appearance post and opens it directly in the Appearance Builder — ready to assign to your FAQ groups in seconds.
+- The Design Library is accessible from the **✨ Design Library** button inside the Appearance Builder, keeping your design workflow in one place.
+
+Together, the AI Design Generator and Design Library mean you can go from a blank appearance to a polished, on-brand FAQ design in under a minute — with or without prior design experience.
+
 💡 Streamline your workflow, minimize support requests, and deliver a seamless user experience with customizable, mobile-friendly FAQ sections.
 
 🔗 [Support & Feature Requests](https://www.braintum.com/contact-us/) | [Live Demo](https://www.braintum.com/ultimate-faq-solution/) | [GitHub](https://github.com/Braintum/ultimate-faq-solution)
 
 = ✅ Key Features Overview =
 * 🧠 **Create with AI:** Instantly generate entire FAQ groups with one click using advanced AI assistance.
-* 💬 **FAQ Assistant:** Add an interactive, floating help icon with chat-style FAQ access for instant answers.
+* ✨ **AI Design Generator:** Describe your ideal FAQ appearance in plain language and let AI configure the full visual design — colors, layout, spacing, typography, and more — in seconds.
+* 📚 **Design Library:** 20+ ready-made appearance presets (Minimal, Dark, Colorful, Professional) with live swatch previews, importable in one click directly into the Appearance Builder.
+* 💬 **FAQ Assistant:** Floating chatbot with live search, "Ask a Question" form, helpful/not-helpful ratings, breadcrumb navigation, slide transitions, and a full Feedback Analytics dashboard — all configurable from the admin.
 * 🤖 **AI-Powered Answer Suggestions:** Instantly generate FAQ answers using AI to save time and improve accuracy.
 * ♿ **Accessibility-Ready Templates:** Ensure your FAQs are usable by everyone, including assistive technology users.
 * 🧩 **Gutenberg Block Support:** Easily insert in the WordPress block editor.
@@ -79,12 +107,25 @@ This feature is designed to streamline your workflow, especially when building l
 * 👁️ **FAQ Preview Option:** Preview your FAQ groups before publishing.
 
 
-🤝 **FAQ Assistant**  
-The FAQ Assistant adds an interactive, floating help icon to your website, giving visitors quick access to your FAQs in a sleek, chat-style interface. Use the settings below to enable the assistant and customize its behavior. Improve user experience by making answers more accessible—right when and where your visitors need them.
+💬 **FAQ Assistant — Floating Chatbot**
+The FAQ Assistant is a floating chat button that appears on the pages you choose, giving visitors instant, conversational access to your entire knowledge base — without navigating away or opening a new tab. Enable it in one click from **FAQ Groups → FAQ Assistant Settings**.
 
-With the FAQ Assistant, your users can search for answers, browse FAQ groups, and interact with your knowledge base in real time—without leaving the page they’re on. The assistant is fully customizable: you can adjust its appearance, welcome message, and even the footer text to match your site’s branding and tone. It’s designed to be mobile-friendly and accessibility-ready, ensuring all visitors can benefit from instant support.
+**What visitors can do:**
+- **Search instantly** — a live search bar filters all FAQ groups as they type, with matched text highlighted in results.
+- **Browse by group** — a clean card-based home screen lists all your FAQ groups; tapping one shows the questions inside.
+- **Read answers** — answers display in a full-detail view with breadcrumb navigation so visitors always know where they are.
+- **Ask a question** — a built-in "Ask a Question" form lets visitors submit their own question from any screen. Submissions are emailed directly to your inbox (including the page URL) and are rate-limited to prevent spam.
+- **Rate helpfulness** — a thumbs-up / thumbs-down widget at the bottom of every answer lets visitors flag what’s working and what isn’t.
+- **Browse related questions** — after reading an answer, visitors can jump directly to other questions in the same group.
 
-Whether you run a WooCommerce store, a membership site, or a blog, the FAQ Assistant helps reduce support requests and empowers your users to find answers independently. Enable it today to provide a modern, conversational FAQ experience that keeps your audience engaged and informed.
+**For site owners:**
+- **Feedback Analytics dashboard** — view every FAQ’s helpful / not-helpful vote counts with a colour-coded score in a dedicated admin page (visible only when feedback is enabled).
+- **Fully customisable** — colors, labels, placeholder text, welcome message, button icons, pulse ring, notification badge, and more are all configurable without touching any code.
+- **Mobile-first** — on screens ≤ 768 px the assistant occupies the full viewport for a native app-like experience; on desktop it appears as a sleek 390 × 680 px window.
+- **Accessible** — `role="dialog"`, `aria-modal`, keyboard `Enter` support on all items, `Escape` to close, and `focus-visible` outlines throughout.
+- **Shadow DOM isolated** — styles are fully encapsulated so the assistant never conflicts with your theme’s CSS.
+
+Enable the FAQ Assistant today to reduce support requests, increase self-service rates, and give every visitor a modern, conversational help experience.
 
 🔄 **Native Export/Import System**  
 Ultimate FAQ Solution features a powerful, custom-built export/import system that goes beyond WordPress's default import/export functionality. Our native solution is specifically designed for FAQ data, ensuring perfect compatibility and a seamless migration experience.
@@ -156,8 +197,8 @@ Yes, you can choose between accordion or toggle behavior, reorder elements, full
 = Are shortcodes customizable? =  
 Yes, you can pass parameters like `behavior=toggle`, or `element_order="DESC"` to control the output.
 
-= What is the FAQ Assistant feature? =  
-The FAQ Assistant adds an interactive, floating help icon to your website, giving visitors quick access to your FAQs in a sleek, chat-style interface. It improves user experience by making answers more accessible—right when and where your visitors need them.
+= What is the FAQ Assistant feature? =
+The FAQ Assistant is a floating chatbot that appears on the pages you choose. Visitors can search your FAQs in real time, browse by group, read answers, submit their own questions via a built-in form, and rate whether an answer was helpful — all without leaving the page. Enable it from **FAQ Groups → FAQ Assistant Settings** and configure colors, labels, and behaviour to match your brand.
 
 = Does the plugin use AI to generate FAQ answers? =  
 Yes! Starting from version 1.6.4, Ultimate FAQ Solution includes an AI-powered feature that can suggest answers for your FAQs. This helps you quickly generate accurate responses and save time when creating new FAQs. You can review and edit the AI-generated answers before publishing them.
@@ -180,6 +221,41 @@ Yes! Starting from version 1.6.4, Ultimate FAQ Solution includes an AI-powered f
 14. AI content generation: Instantly generate suggested answers for your FAQs using AI, streamlining the process of creating accurate and helpful responses.
 
 == Changelog ==
+
+= 2.2 =
+* Fix: Fixed a fatal error when activating or deactivating the plugin with WP-CLI.
+* Compatibility: Tested up to WordPress 7.2.
+* Requirement: The minimum required PHP version is now 8.3.
+
+= 2.1.2 =
+* Fix: Fixed FAQ Assistant links on the Getting Started page, admin banner, and plugin row meta pointing to a non-existent settings page.
+* Compatibility: Tested up to WordPress 7.1.3.
+
+= 2.1.1 =
+* Fix: Fixed "Was this helpful?" feedback buttons being hard to see on FAQs with a dark background.
+
+= 2.1 =
+* New: Added "Was this helpful?" feedback widget to regular FAQs displayed via shortcode or block. Enable from the plugin Settings page; votes appear in the existing FAQ Feedback Analytics dashboard alongside FAQ Assistant votes.
+* Fix: Fixed FAQ Assistant not appearing when set to "Specific Pages" — replaced `get_the_ID()` with `get_queried_object_id()` for reliable page detection outside The Loop, and fixed strict type mismatch when comparing page IDs stored by CMB2.
+* Fix: Background color issue fixed when slide animation is enabled.
+
+= 2.0 =
+* New: Added a visual Shortcode Builder with live preview and one-click copy.
+* New: Added AI Design Generator to create FAQ designs from natural language prompts.
+* New: Added Universal template with unlimited appearance customization.
+* New: Added Design Library with 29 professionally designed presets.
+* New: Added Appearance Override support for shortcodes and Gutenberg blocks.
+* New: Added Expand / Collapse All button for FAQ groups.
+* New: Added a Getting Started onboarding experience for new users.
+* New: Enhanced FAQ Assistant with Live Search, Ask a Question form, Helpful/Not Helpful voting, Feedback Analytics, Related Questions, notification badge, and pulse animation.
+* New: Added support for multiple AI providers including OpenAI, Anthropic Claude, Google Gemini, Mistral AI, Ollama, and OpenAI-compatible APIs.
+* Enhancement: Completely redesigned the Appearance Builder with visual previews and improved customization options.
+* Enhancement: Improved plugin administration with better onboarding, status indicators, empty states, and contextual help.
+* Enhancement: Redesigned the FAQ Assistant with improved navigation, animations, mobile experience, accessibility, and performance.
+* Enhancement: Improved keyboard navigation, ARIA support, responsive layouts, and loading performance.
+* Enhancement: Added REST API endpoint for importing design presets and improved internal architecture for future extensibility.
+* Fix: Fixed multiple shortcode, styling, accordion, template rendering, icon, CSS, and custom appearance issues.
+* Fix: Fixed various UI, performance, compatibility, and stability issues.
 
 =1.8.3=
 * fix(seo): FAQ schema output issue when adding shortcode in answer
@@ -387,6 +463,12 @@ Yes! Starting from version 1.6.4, Ultimate FAQ Solution includes an AI-powered f
 = 1.0.0 =  
 * 🎉 Initial release.
 
-== Upgrade Notice ==  
-= 1.5.7 =  
+== Upgrade Notice ==
+= 2.2 =
+Requires PHP 8.3 or higher. Please check your PHP version before updating.
+
+= 1.8.5 =
+Adds multi-provider AI support (Anthropic Claude, Google Gemini, Mistral AI, Ollama, custom OpenAI-compatible endpoints). Existing ChatGPT settings are migrated automatically — no re-configuration needed. Fixes a CMB2 conditional-field bug where provider-specific fields were not showing/hiding correctly. Rate-limit errors now fail fast with actionable guidance instead of retrying and blocking.
+
+= 1.5.7 =
 FAQ Assistant added — floating help icon with chat-style FAQ access. Recommended update to improve visitor experience.
